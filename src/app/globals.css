@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF6F0;
+  --foreground: #2D1236;
+  --brand-orange: #E85D04;
+  --brand-orange-hover: #D05000;
+  --brand-purple: #3B1C47;
+  --brand-purple-hover: #2B1235;
+  --brand-cream: #FAF6F0;
+  --brand-cream-card: #FFFFFF;
+  --brand-border: #EAE1D3;
+  --brand-text-muted: #5F4E64;
+}
+
+@theme {
+  --color-brand-orange: #E85D04;
+  --color-brand-orange-hover: #D05000;
+  --color-brand-purple: #3B1C47;
+  --color-brand-purple-dark: #2D1236;
+  --color-brand-cream: #FAF6F0;
+  --color-brand-card: #FFFFFF;
+  --color-brand-border: #EAE1D3;
+  --color-brand-muted: #5F4E64;
+  
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* Force light theme always - no dark mode overrides */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9C8B4;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E85D04;
+}
+
+/* Focus styles for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #E85D04;
+  outline-offset: 2px;
+}
+
+/* Review Carousel infinite animation */
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 35s linear infinite;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}

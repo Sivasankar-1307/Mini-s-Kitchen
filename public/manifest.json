@@ -1,0 +1,25 @@
+{
+  "name": "Mini's Kitchen — Authentic Indian Takeaway & Catering",
+  "short_name": "Mini's Kitchen",
+  "description": "Authentic homestyle Indian takeaway food, event catering (10 to 1000+ guests), and custom party orders across Belgium.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#3B1C47",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/images/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
