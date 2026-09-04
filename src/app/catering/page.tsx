@@ -50,7 +50,7 @@ export default function CateringPage() {
         <EnquiryForm 
           defaultServiceType="catering"
           title="Catering Enquiry Form"
-          subtitle="Directly delivered to ramakrishnan.mani@outlook.com & WhatsApp +32 465 61 36 32"
+          subtitle={`Directly delivered to ${CONTACT_INFO.email} & WhatsApp ${CONTACT_INFO.phone}`}
         />
       </div>
 

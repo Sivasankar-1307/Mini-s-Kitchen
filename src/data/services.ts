@@ -12,7 +12,7 @@ export interface ServiceItem {
 export const CONTACT_INFO = {
   phone: '+32 465 61 36 32',
   phoneClean: '+32465613632',
-  email: 'ramakrishnan.mani@outlook.com',
+  email: 'minisenterprise@gmail.com',
   whatsappUrl: 'https://wa.me/32465613632',
   instagramUrl: 'https://www.instagram.com/minisenterprise/',
   instagramHandle: '@minisenterprise',
