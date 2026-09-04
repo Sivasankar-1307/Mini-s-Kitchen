@@ -135,7 +135,7 @@ export default function ContactPage() {
             <EnquiryForm 
               defaultServiceType="general"
               title="Send Us Your Enquiry"
-              subtitle="Fill out the form below. Your message will be sent directly to ramakrishnan.mani@outlook.com."
+              subtitle={`Fill out the form below. Your message will be sent directly to ${CONTACT_INFO.email}.`}
             />
           </div>
 
