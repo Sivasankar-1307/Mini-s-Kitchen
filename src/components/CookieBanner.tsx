@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Cookie, ShieldCheck, X, Check, Settings, Info } from 'lucide-react';
 
 interface CookiePreferences {
@@ -13,6 +14,7 @@ interface CookiePreferences {
 const STORAGE_KEY = 'minis_kitchen_cookie_consent';
 
 export const CookieBanner: React.FC = () => {
+  const pathname = usePathname();
   const [showBanner, setShowBanner] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
@@ -82,7 +84,7 @@ export const CookieBanner: React.FC = () => {
     saveConsent(preferences);
   };
 
-  if (!showBanner && !showModal) {
+  if (pathname?.startsWith('/admin') || (!showBanner && !showModal)) {
     return null;
   }
 

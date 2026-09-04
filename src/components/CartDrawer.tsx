@@ -2,18 +2,20 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { ShoppingBag, X, Plus, Minus, Trash2, MessageCircle, ArrowRight, Calendar } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/services';
 
 export const CartDrawer: React.FC = () => {
+  const pathname = usePathname();
   const { cart, isCartOpen, setIsCartOpen, updateQuantity, removeFromCart, clearCart, totalCount } = useCart();
   
   // Format today's date as YYYY-MM-DD for date picker default & min
   const todayStr = new Date().toISOString().split('T')[0];
   const [orderDate, setOrderDate] = useState<string>(todayStr);
 
-  if (!isCartOpen) return null;
+  if (pathname?.startsWith('/admin') || !isCartOpen) return null;
 
   const handleWhatsAppOrder = () => {
     if (cart.length === 0) return;

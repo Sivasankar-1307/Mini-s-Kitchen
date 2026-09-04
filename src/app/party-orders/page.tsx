@@ -1,8 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { PartyCombosSection } from '@/components/PartyCombosSection';
 import { CONTACT_INFO } from '@/data/services';
-import { PartyPopper, Heart, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
+import { PartyPopper, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: "Party Orders | Mini's Kitchen Belgium",
@@ -30,6 +31,9 @@ export default function PartyOrdersPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        {/* Exclusive Party Combos Section */}
+        <PartyCombosSection />
+
         {/* Intro Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           

@@ -2,10 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MessageCircle, Phone, Send } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/services';
 
 export const MobileBottomCTA: React.FC = () => {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-2.5 bg-white/95 backdrop-blur-md border-t border-[#EAE1D3] shadow-[0_-4px_20px_rgba(59,28,71,0.1)]">
       <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">

@@ -14,6 +14,10 @@ export const Header: React.FC = () => {
   const pathname = usePathname();
   const { totalCount, setIsCartOpen } = useCart();
 
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 20) {
