@@ -3,11 +3,17 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Phone, Mail, MapPin, MessageCircle, Heart, ArrowUp } from 'lucide-react';
 import { InstagramIcon } from '@/components/InstagramIcon';
 import { CONTACT_INFO } from '@/data/services';
 
 export const Footer: React.FC = () => {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

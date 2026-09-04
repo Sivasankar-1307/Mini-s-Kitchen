@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Utensils, ArrowRight, MessageCircle, ShoppingBag, Plus, Minus, Check, Calendar, X } from 'lucide-react';
-import { MENU_CATEGORIES, MENU_ITEMS, MenuItem } from '@/data/menu';
+import { Utensils, ArrowRight, MessageCircle, ShoppingBag, Plus, Minus, Calendar, X, PartyPopper } from 'lucide-react';
+import { REGULAR_MENU_CATEGORIES, REGULAR_MENU_ITEMS, MenuItem } from '@/data/menu';
 import { useCart } from '@/context/CartContext';
 import { CONTACT_INFO } from '@/data/services';
 
@@ -21,8 +21,8 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
   const { addToCart, updateQuantity, getItemQuantity, totalCount, setIsCartOpen } = useCart();
 
   const filteredItems = activeCategory === 'all' 
-    ? (isFullPage ? MENU_ITEMS : MENU_ITEMS.filter((item) => item.isFeaturedHome))
-    : MENU_ITEMS.filter((item) => item.category === activeCategory);
+    ? (isFullPage ? REGULAR_MENU_ITEMS : REGULAR_MENU_ITEMS.filter((item) => item.isFeaturedHome))
+    : REGULAR_MENU_ITEMS.filter((item) => item.category === activeCategory);
 
   const displayedItems = filteredItems;
 
@@ -59,15 +59,18 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <span className="text-xs font-bold text-[#E85D04] uppercase tracking-wider block mb-2">
-            Fresh & Handcrafted Recipes
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
+          <span className="inline-block text-xs font-extrabold text-[#E85D04] uppercase tracking-widest bg-[#E85D04]/10 px-3.5 py-1 rounded-full border border-[#E85D04]/20">
+            Regular Orders
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3B1C47] tracking-tight">
-            {isFullPage ? "Our Complete Menu" : "Featured Food Menu"}
+            {isFullPage ? "Our Regular Menu" : "Regular Order Selection"}
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#5F4E64] leading-relaxed">
-            Authentic South Indian dishes cooked fresh to order. Add your favorite items to your cart and order directly via WhatsApp!
+          <p className="text-base sm:text-lg font-medium text-[#3B1C47] pt-1">
+            Choose individual dishes from our regular menu.
+          </p>
+          <p className="text-xs sm:text-sm text-[#5F4E64] max-w-2xl mx-auto leading-relaxed">
+            Authentic South Indian dishes cooked fresh to order. Add your favorite individual items to your cart and place your order directly via WhatsApp!
           </p>
         </div>
 
@@ -96,9 +99,9 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
                 : 'bg-white text-[#2D1236] border border-[#EAE1D3] hover:border-[#E85D04]'
             }`}
           >
-            {isFullPage ? `All Menu Items (${MENU_ITEMS.length})` : "Featured Selection"}
+            {isFullPage ? `All Regular Items (${REGULAR_MENU_ITEMS.length})` : "Featured Selection"}
           </button>
-          {MENU_CATEGORIES.map((cat) => (
+          {REGULAR_MENU_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
@@ -241,18 +244,43 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
           })}
         </div>
 
+        {/* Party Orders Banner Notice */}
+        <div className="mt-12 bg-white rounded-2xl p-6 border-2 border-[#E85D04]/20 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 text-left">
+            <div className="p-3 bg-[#E85D04]/10 rounded-xl text-[#E85D04] shrink-0">
+              <PartyPopper className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-serif text-base sm:text-lg font-bold text-[#3B1C47]">
+                Looking for Party Meals & Combo Boxes?
+              </h4>
+              <p className="text-xs sm:text-sm text-[#5F4E64] font-medium">
+                Our combo meals are specially available for party orders.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/party-orders"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#E85D04] hover:bg-[#D05000] text-white font-bold text-xs shadow-xs transition-all shrink-0 w-full sm:w-auto"
+          >
+            <span>Explore Party Orders</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {/* View Full Menu CTA for Homepage */}
         {!isFullPage && (
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link
               href="/menu"
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#3B1C47] hover:bg-[#2D1236] text-white font-bold text-sm shadow-md transition-all group"
             >
-              <span>View Full Menu</span>
+              <span>View Full Regular Menu</span>
               <ArrowRight className="w-4 h-4 text-[#E85D04] group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         )}
+
 
       </div>
 

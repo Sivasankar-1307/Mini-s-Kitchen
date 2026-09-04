@@ -50,6 +50,10 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   },
 ];
 
+// Regular Menu Categories (Excludes party combos)
+export const REGULAR_MENU_CATEGORIES: MenuCategory[] = MENU_CATEGORIES.filter((cat) => cat.id !== 'combos');
+
+
 export const MENU_ITEMS: MenuItem[] = [
   // NEW CATEGORY — COMBOS
   {
@@ -319,3 +323,10 @@ export const MENU_ITEMS: MenuItem[] = [
     isFeaturedHome: true,
   },
 ];
+
+// Items exclusively for Regular Orders
+export const REGULAR_MENU_ITEMS: MenuItem[] = MENU_ITEMS.filter((item) => item.category !== 'combos');
+
+// Combos exclusively for Party Orders
+export const PARTY_COMBOS: MenuItem[] = MENU_ITEMS.filter((item) => item.category === 'combos');
+
