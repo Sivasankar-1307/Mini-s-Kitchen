@@ -42,9 +42,24 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({ invoice, id = 'i
   return (
     <div
       id={id}
-      className="bg-white text-slate-800 p-10 font-sans w-[794px] shrink-0 mx-auto shadow-lg border border-slate-200 print:shadow-none print:border-none print:p-0 print:m-0 print:w-full"
+      className="relative bg-white text-slate-800 p-10 font-sans w-[794px] shrink-0 mx-auto shadow-lg border border-slate-200 print:shadow-none print:border-none print:p-0 print:m-0 print:w-full overflow-hidden"
       style={{ minHeight: '1123px', backgroundColor: '#ffffff', color: '#1e293b' }}
     >
+      {/* Centered Background Watermark Logo */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+        <div className="relative w-[480px] h-[480px] opacity-[0.10]">
+          <Image
+            src="/images/logo.jpg"
+            alt="MINIs Kitchen Watermark"
+            fill
+            className="object-contain"
+            unoptimized
+          />
+        </div>
+      </div>
+
+      {/* Main Invoice Content */}
+      <div className="relative z-10">
       {/* Printable Invoice Header */}
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-3">
@@ -235,6 +250,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({ invoice, id = 'i
         <p className="text-[11px] font-bold tracking-wider uppercase" style={{ color: '#64748b' }}>
           {BUSINESS_INFO.name} | {BUSINESS_INFO.addressLine1} | {BUSINESS_INFO.addressLine2} | PHONE: {BUSINESS_INFO.phone}
         </p>
+      </div>
       </div>
     </div>
   );
