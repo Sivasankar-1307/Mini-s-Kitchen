@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: "Mini's Kitchen offers authentic homestyle Indian takeaway food, event catering (10 to 1000+ guests), and custom party orders across Belgium and surrounding areas.",
   manifest: '/manifest.json',
    verification: {
-    google: "googlefa1ebc4662877842.html",
+    google: "ehtOg7Z2V17pPkyAc_KuZgLaJpt2irDut2B_nKxE2IU",
   },
   keywords: [
     "Mini's Kitchen",
