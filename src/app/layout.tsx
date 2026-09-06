@@ -67,19 +67,58 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Mini's Kitchen",
+    "url": "https://minis-kitchen.vercel.app/",
+    "logo": "https://minis-kitchen.vercel.app/images/logo.jpg",
+    "image": "https://minis-kitchen.vercel.app/images/logo.jpg",
+    "description":
+      "Mini's Kitchen offers authentic Indian food, homemade takeaway, catering and party orders in Belgium.",
+    "servesCuisine": "Indian"
+  };
+
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}
+    >
       <head>
+        {/* JSON-LD Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#3B1C47" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Mini's Kitchen" />
-        <link rel="icon" href="/images/logo.jpg" type="image/jpeg" sizes="any" />
-        <link rel="shortcut icon" href="/images/logo.jpg" type="image/jpeg" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="default"
+        />
+        <meta
+          name="apple-mobile-web-app-title"
+          content="Mini's Kitchen"
+        />
+        <link
+          rel="icon"
+          href="/images/logo.jpg"
+          type="image/jpeg"
+          sizes="any"
+        />
+        <link
+          rel="shortcut icon"
+          href="/images/logo.jpg"
+          type="image/jpeg"
+        />
         <link rel="apple-touch-icon" href="/images/logo.jpg" />
       </head>
+
       <body className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#2D1236] antialiased selection:bg-[#E85D04]/20 selection:text-[#E85D04]">
         <CartProvider>
           {/* PWA Service Worker Registration */}
@@ -96,7 +135,7 @@ export default function RootLayout({
           {/* Global Footer */}
           <Footer />
 
-          {/* Fixed Mobile Bottom CTA Bar (Only visible on mobile screens) */}
+          {/* Fixed Mobile Bottom CTA Bar */}
           <MobileBottomCTA />
 
           {/* Shopping Cart Drawer */}
