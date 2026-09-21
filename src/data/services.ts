@@ -27,7 +27,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     tagline: 'Freshly prepared homemade meals',
     description: 'Authentic Indian dishes cooked with care, available for convenient takeaway. Experience true homestyle recipes using fresh ingredients and traditional spices.',
     features: [
-      'Freshly prepared to order',
+      'Freshly prepared to order (Min. order qty: 10)',
       'Authentic regional Indian recipes',
       'Vegetarian, Vegan & Non-Veg options',
       'Convenient pick-up scheduling',
