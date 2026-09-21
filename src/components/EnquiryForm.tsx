@@ -270,7 +270,7 @@ ${formData.eventDate ? `*Date:* ${formData.eventDate}\n` : ''}${formData.guestCo
             {/* Number of Guests */}
             <div>
               <label htmlFor="guestCount" className="block text-xs font-bold text-[#3B1C47] uppercase tracking-wider mb-2">
-                Estimated Guests
+                Estimated Guests / Portions (Min. 10)
               </label>
               <div className="relative">
                 <Users className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
@@ -280,7 +280,7 @@ ${formData.eventDate ? `*Date:* ${formData.eventDate}\n` : ''}${formData.guestCo
                   name="guestCount"
                   value={formData.guestCount}
                   onChange={handleChange}
-                  placeholder="e.g. 25 guests or 500+ attendees"
+                  placeholder="e.g. 10+ guests (Min. 10 per order)"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#EAE1D3] bg-[#FAF6F0] text-[#3B1C47] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E85D04] transition-colors text-sm"
                 />
               </div>

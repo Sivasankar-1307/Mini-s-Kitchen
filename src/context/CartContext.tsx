@@ -22,6 +22,8 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+export const MIN_ORDER_QTY = 10;
+
 const CART_STORAGE_KEY = 'minis_kitchen_cart_v1';
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -34,7 +36,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const savedCart = localStorage.getItem(CART_STORAGE_KEY);
       if (savedCart) {
-        setCart(JSON.parse(savedCart));
+        const parsed: CartItem[] = JSON.parse(savedCart);
+        // Ensure any item in saved cart satisfies minimum quantity of 10
+        const sanitized = parsed.map((ci) => ({
+          ...ci,
+          quantity: Math.max(MIN_ORDER_QTY, ci.quantity || MIN_ORDER_QTY),
+        }));
+        setCart(sanitized);
       }
     } catch (e) {
       console.error('Failed to load cart from storage', e);
@@ -62,7 +70,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updated[existingIndex].quantity += 1;
         return updated;
       }
-      return [...prevCart, { item, quantity: 1 }];
+      return [...prevCart, { item, quantity: MIN_ORDER_QTY }];
     });
   };
 
@@ -72,7 +80,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .map((ci) => {
           if (ci.item.id === itemId) {
             const newQty = ci.quantity + delta;
-            return newQty > 0 ? { ...ci, quantity: newQty } : null;
+            // Minimum quantity per item is 10. Decreasing below 10 removes the item from cart.
+            return newQty >= MIN_ORDER_QTY ? { ...ci, quantity: newQty } : null;
           }
           return ci;
         })

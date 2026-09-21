@@ -76,6 +76,12 @@ export const CartDrawer: React.FC = () => {
 
           {/* Cart Content Body */}
           <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAF6F0]/50">
+            {/* Policy Notice */}
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2">
+              <span className="font-extrabold text-[#E85D04] shrink-0">Note:</span>
+              <span>Minimum order quantity is <strong>10</strong> for all orders.</span>
+            </div>
+
             {cart.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
                 <div className="w-20 h-20 bg-amber-50 rounded-full flex items-center justify-center border border-amber-200 text-[#E85D04]">
@@ -155,7 +161,7 @@ export const CartDrawer: React.FC = () => {
             <div className="p-6 bg-white border-t border-[#EAE1D3] space-y-3 shadow-lg">
               <div className="flex items-center justify-between text-xs text-[#5F4E64]">
                 <span>Total Items Selected</span>
-                <span className="font-bold text-[#3B1C47]">{totalCount} portions</span>
+                <span className="font-bold text-[#3B1C47]">{totalCount} portions (Min. 10 per order)</span>
               </div>
 
               {/* Order Date Selection */}

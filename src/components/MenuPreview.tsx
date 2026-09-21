@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Utensils, ArrowRight, MessageCircle, ShoppingBag, Plus, Minus, Calendar, X, PartyPopper } from 'lucide-react';
 import { REGULAR_MENU_CATEGORIES, REGULAR_MENU_ITEMS, MenuItem } from '@/data/menu';
-import { useCart } from '@/context/CartContext';
+import { useCart, MIN_ORDER_QTY } from '@/context/CartContext';
 import { CONTACT_INFO } from '@/data/services';
 
 interface MenuPreviewProps {
@@ -16,7 +16,7 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
   const todayStr = new Date().toISOString().split('T')[0];
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
   const [quickOrderItem, setQuickOrderItem] = useState<MenuItem | null>(null);
-  const [quickOrderQty, setQuickOrderQty] = useState<number>(1);
+  const [quickOrderQty, setQuickOrderQty] = useState<number>(MIN_ORDER_QTY);
 
   const { addToCart, updateQuantity, getItemQuantity, totalCount, setIsCartOpen } = useCart();
 
@@ -70,7 +70,7 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
             Choose individual dishes from our regular menu.
           </p>
           <p className="text-xs sm:text-sm text-[#5F4E64] max-w-2xl mx-auto leading-relaxed">
-            Authentic South Indian dishes cooked fresh to order. Add your favorite individual items to your cart and place your order directly via WhatsApp!
+            Authentic South Indian dishes cooked fresh to order. <strong className="text-[#E85D04]">Minimum order quantity is 10 for all orders.</strong> Add your favorite items to your cart or order directly via WhatsApp!
           </p>
         </div>
 
@@ -229,7 +229,7 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
                   <button
                     onClick={() => {
                       setQuickOrderItem(item);
-                      setQuickOrderQty(1);
+                      setQuickOrderQty(MIN_ORDER_QTY);
                     }}
                     className="text-xs font-semibold text-[#5F4E64] hover:text-[#25D366] flex items-center gap-1 transition-colors cursor-pointer"
                   >
@@ -325,12 +325,17 @@ export const MenuPreview: React.FC<MenuPreviewProps> = ({ isFullPage = false }) 
               </p>
             </div>
 
+            {/* Policy Notice */}
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-xs text-amber-900">
+              Note: Minimum order quantity is <strong>10</strong> for all orders.
+            </div>
+
             {/* Quantity Selector */}
             <div className="flex items-center justify-between bg-white p-3 rounded-2xl border border-[#EAE1D3]">
               <span className="text-xs font-bold text-[#3B1C47]">Quantity / Portions:</span>
               <div className="flex items-center gap-3 bg-[#FAF6F0] rounded-xl p-1 border border-[#EAE1D3]">
                 <button
-                  onClick={() => setQuickOrderQty((q) => Math.max(1, q - 1))}
+                  onClick={() => setQuickOrderQty((q) => Math.max(MIN_ORDER_QTY, q - 1))}
                   className="p-1.5 rounded-lg bg-white text-[#3B1C47] hover:bg-[#E85D04]/10 transition-colors"
                 >
                   <Minus className="w-3.5 h-3.5" />
