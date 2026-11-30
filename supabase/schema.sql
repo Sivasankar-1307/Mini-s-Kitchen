@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS public.invoices (
   customer_vat_number TEXT,
   invoice_date DATE NOT NULL DEFAULT CURRENT_DATE,
   due_date DATE NOT NULL,
+  discount_percentage NUMERIC(5, 2) NOT NULL DEFAULT 0.00,
+  discount_amount NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
   vat_percentage NUMERIC(5, 2) NOT NULL DEFAULT 6.00,
   subtotal NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
   vat_amount NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
@@ -36,6 +38,10 @@ CREATE TABLE IF NOT EXISTS public.invoices (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.invoices
+  ADD COLUMN IF NOT EXISTS discount_percentage NUMERIC(5, 2) NOT NULL DEFAULT 0.00,
+  ADD COLUMN IF NOT EXISTS discount_amount NUMERIC(10, 2) NOT NULL DEFAULT 0.00;
 
 -- 4. Invoice Items Table
 CREATE TABLE IF NOT EXISTS public.invoice_items (

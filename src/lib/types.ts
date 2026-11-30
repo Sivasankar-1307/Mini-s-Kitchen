@@ -16,6 +16,8 @@ export interface Invoice {
   customer_vat_number?: string;
   invoice_date: string;
   due_date: string;
+  discount_percentage?: number;
+  discount_amount?: number;
   vat_percentage: number;
   subtotal: number;
   vat_amount: number;

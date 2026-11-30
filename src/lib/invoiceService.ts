@@ -53,6 +53,46 @@ const saveLocalInvoices = (invoices: Invoice[]) => {
   }
 };
 
+function buildInvoiceWritePayload(
+  invoiceData: Partial<Invoice>,
+  includeDiscountColumns: boolean
+) {
+  const basePayload = {
+    invoice_number: invoiceData.invoice_number,
+    customer_name: invoiceData.customer_name,
+    company_name: invoiceData.company_name,
+    customer_address: invoiceData.customer_address,
+    customer_vat_number: invoiceData.customer_vat_number,
+    invoice_date: invoiceData.invoice_date,
+    due_date: invoiceData.due_date,
+    vat_percentage: invoiceData.vat_percentage,
+    subtotal: invoiceData.subtotal,
+    vat_amount: invoiceData.vat_amount,
+    total: invoiceData.total,
+    status: invoiceData.status || 'unpaid',
+  };
+
+  if (!includeDiscountColumns) {
+    return basePayload;
+  }
+
+  return {
+    ...basePayload,
+    discount_percentage: invoiceData.discount_percentage ?? 0,
+    discount_amount: invoiceData.discount_amount ?? 0,
+  };
+}
+
+function isDiscountColumnError(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  const msg = (error.message || '').toLowerCase();
+  return (
+    error.code === 'PGRST204' ||
+    msg.includes('discount_percentage') ||
+    msg.includes('discount_amount')
+  );
+}
+
 // Generate next sequential invoice number YYYYNNN (e.g. 2026001, 2026002, 2026003)
 export async function generateNextInvoiceNumber(): Promise<string> {
   const currentYear = new Date().getFullYear().toString();
@@ -160,25 +200,27 @@ export async function createInvoice(
 
   if (isSupabaseConfigured) {
     try {
-      const { data: createdInvoice, error: invError } = await supabase
+      let { data: createdInvoice, error: invError } = await supabase
         .from('invoices')
         .insert({
           id: newId,
-          invoice_number: invoiceData.invoice_number,
-          customer_name: invoiceData.customer_name,
-          company_name: invoiceData.company_name,
-          customer_address: invoiceData.customer_address,
-          customer_vat_number: invoiceData.customer_vat_number,
-          invoice_date: invoiceData.invoice_date,
-          due_date: invoiceData.due_date,
-          vat_percentage: invoiceData.vat_percentage,
-          subtotal: invoiceData.subtotal,
-          vat_amount: invoiceData.vat_amount,
-          total: invoiceData.total,
-          status: invoiceData.status || 'unpaid',
+          ...buildInvoiceWritePayload(invoiceData, true),
         })
         .select()
         .single();
+
+      if (isDiscountColumnError(invError)) {
+        const retry = await supabase
+          .from('invoices')
+          .insert({
+            id: newId,
+            ...buildInvoiceWritePayload(invoiceData, false),
+          })
+          .select()
+          .single();
+        createdInvoice = retry.data;
+        invError = retry.error;
+      }
 
       if (!invError && createdInvoice) {
         const itemsToInsert = itemsData.map((it) => ({
@@ -196,6 +238,8 @@ export async function createInvoice(
 
         return {
           ...createdInvoice,
+          discount_percentage: createdInvoice.discount_percentage ?? invoiceData.discount_percentage ?? 0,
+          discount_amount: createdInvoice.discount_amount ?? invoiceData.discount_amount ?? 0,
           items: insertedItems || itemsToInsert,
         };
       }
@@ -219,26 +263,30 @@ export async function updateInvoice(
 ): Promise<Invoice | null> {
   if (isSupabaseConfigured) {
     try {
-      const { data: updatedInv, error: invError } = await supabase
+      const nowIso = new Date().toISOString();
+      let { data: updatedInv, error: invError } = await supabase
         .from('invoices')
         .update({
-          invoice_number: invoiceData.invoice_number,
-          customer_name: invoiceData.customer_name,
-          company_name: invoiceData.company_name,
-          customer_address: invoiceData.customer_address,
-          customer_vat_number: invoiceData.customer_vat_number,
-          invoice_date: invoiceData.invoice_date,
-          due_date: invoiceData.due_date,
-          vat_percentage: invoiceData.vat_percentage,
-          subtotal: invoiceData.subtotal,
-          vat_amount: invoiceData.vat_amount,
-          total: invoiceData.total,
-          status: invoiceData.status,
-          updated_at: new Date().toISOString(),
+          ...buildInvoiceWritePayload(invoiceData, true),
+          updated_at: nowIso,
         })
         .eq('id', id)
         .select()
         .single();
+
+      if (isDiscountColumnError(invError)) {
+        const retry = await supabase
+          .from('invoices')
+          .update({
+            ...buildInvoiceWritePayload(invoiceData, false),
+            updated_at: nowIso,
+          })
+          .eq('id', id)
+          .select()
+          .single();
+        updatedInv = retry.data;
+        invError = retry.error;
+      }
 
       if (!invError && updatedInv) {
         // Delete existing items & re-insert
@@ -259,6 +307,8 @@ export async function updateInvoice(
 
         return {
           ...updatedInv,
+          discount_percentage: updatedInv.discount_percentage ?? invoiceData.discount_percentage ?? 0,
+          discount_amount: updatedInv.discount_amount ?? invoiceData.discount_amount ?? 0,
           items: insertedItems || itemsToInsert,
         };
       }
