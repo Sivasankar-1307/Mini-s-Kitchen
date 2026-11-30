@@ -5,11 +5,13 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import { CONTACT_INFO } from '@/data/services';
 import { Phone, Mail, MapPin, MessageCircle, QrCode } from 'lucide-react';
 import { InstagramIcon } from '@/components/InstagramIcon';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us | Mini's Kitchen Belgium",
   description: "Get in touch with Mini's Kitchen for takeaway orders, catering enquiries, and party planning across Belgium & surrounding areas.",
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

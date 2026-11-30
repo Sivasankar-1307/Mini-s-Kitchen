@@ -3,11 +3,13 @@ import { Metadata } from 'next';
 import { AboutSection } from '@/components/AboutSection';
 import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { InstagramSection } from '@/components/InstagramSection';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us | Mini's Kitchen Belgium",
   description: "Learn about Mini's Kitchen's food philosophy, homestyle Indian recipes, and commitment to community catering in Belgium.",
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

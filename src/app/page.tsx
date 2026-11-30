@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { Hero } from '@/components/Hero';
 import { Services } from '@/components/Services';
 import { MenuPreview } from '@/components/MenuPreview';
@@ -9,6 +10,12 @@ import { InstagramSection } from '@/components/InstagramSection';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { CONTACT_INFO } from '@/data/services';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 export default function HomePage() {
   return (

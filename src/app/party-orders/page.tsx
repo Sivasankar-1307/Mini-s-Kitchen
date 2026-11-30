@@ -4,11 +4,13 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import { PartyCombosSection } from '@/components/PartyCombosSection';
 import { CONTACT_INFO } from '@/data/services';
 import { PartyPopper, CheckCircle2, MessageCircle, Phone } from 'lucide-react';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Party Orders | Mini's Kitchen Belgium",
   description: "Order handcrafted Indian food platters and festive meals for birthday parties, anniversaries, and family celebrations in Belgium.",
-};
+  path: '/party-orders',
+});
 
 export default function PartyOrdersPage() {
   return (

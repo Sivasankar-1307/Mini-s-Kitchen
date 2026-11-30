@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShieldCheck, Mail, Phone, MapPin, Lock, Cookie, FileText, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/services';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy & GDPR Compliance | Mini's Kitchen Belgium",
   description: "Learn how Mini's Kitchen protects your personal information and respects EU GDPR standards for food orders, takeaway, and catering services in Belgium.",
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = "September 2, 2026";
