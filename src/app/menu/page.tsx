@@ -4,11 +4,13 @@ import { MenuPreview } from '@/components/MenuPreview';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { CONTACT_INFO } from '@/data/services';
 import { Phone, MessageCircle } from 'lucide-react';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Food Menu | Mini's Kitchen Belgium",
   description: "Browse authentic Indian starters, curries, biryanis, homemade breads, and sweets by Mini's Kitchen Belgium.",
-};
+  path: '/menu',
+});
 
 export default function MenuPage() {
   return (

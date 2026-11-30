@@ -5,11 +5,13 @@ import { ReviewCarousel } from '@/components/ReviewCarousel';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { CONTACT_INFO } from '@/data/services';
 import { ShieldCheck, Award, Users, CheckCircle2 } from 'lucide-react';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Event Catering | Mini's Kitchen Belgium",
   description: "Authentic Indian catering for events, festivals, corporate functions, and celebrations across Belgium and surrounding areas.",
-};
+  path: '/catering',
+});
 
 export default function CateringPage() {
   return (

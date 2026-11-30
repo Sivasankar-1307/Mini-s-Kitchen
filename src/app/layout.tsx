@@ -8,6 +8,8 @@ import { CookieBanner } from '@/components/CookieBanner';
 import { CartProvider } from '@/context/CartContext';
 import { CartDrawer } from '@/components/CartDrawer';
 import { PWARegister } from '@/components/PWARegister';
+import { CONTACT_INFO } from '@/data/services';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -22,6 +24,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Mini's Kitchen | Authentic Indian Food, Catering & Party Orders in Belgium",
   description: "Mini's Kitchen offers authentic homestyle Indian takeaway food, event catering (10 to 1000+ guests), and custom party orders across Belgium and surrounding areas.",
   manifest: '/manifest.json',
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
     "Indian catering Brussels",
     "Indian catering Antwerp"
   ],
-  authors: [{ name: "Mini's Kitchen" }],
+  authors: [{ name: SITE_NAME }],
   icons: {
     icon: '/images/logo.jpg',
     shortcut: '/images/logo.jpg',
@@ -47,19 +50,49 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mini's Kitchen | Authentic Indian Flavors in Europe",
     description: "Homestyle Indian takeaway, festival catering, and party orders in Belgium.",
-    url: 'https://minis-kitchen.be',
-    siteName: "Mini's Kitchen",
-    images: [
-      {
-        url: '/images/logo.jpg',
-        width: 800,
-        height: 800,
-        alt: "Mini's Kitchen Logo",
-      },
-    ],
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    images: [DEFAULT_OG_IMAGE],
     locale: 'en_US',
     type: 'website',
   },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FoodEstablishment',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logo.jpg`,
+      image: `${SITE_URL}/images/logo.jpg`,
+      description:
+        "Mini's Kitchen offers authentic homestyle Indian takeaway food, event catering (10 to 1000+ guests), and custom party orders across Belgium and surrounding areas.",
+      telephone: CONTACT_INFO.phoneClean,
+      email: CONTACT_INFO.email,
+      servesCuisine: 'Indian',
+      areaServed: {
+        '@type': 'Country',
+        name: 'Belgium',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'BE',
+      },
+      sameAs: [CONTACT_INFO.instagramUrl],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -120,6 +153,12 @@ export default function RootLayout({
       </head>
 
       <body className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#2D1236] antialiased selection:bg-[#E85D04]/20 selection:text-[#E85D04]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <CartProvider>
           {/* PWA Service Worker Registration */}
           <PWARegister />
