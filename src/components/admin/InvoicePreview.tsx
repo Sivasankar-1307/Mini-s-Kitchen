@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { Invoice } from '@/lib/types';
 import { BUSINESS_INFO } from '@/lib/invoiceConstants';
+import { resolveInvoiceDiscount } from '@/lib/invoiceCalculations';
 
 interface InvoicePreviewProps {
   invoice: Invoice;
@@ -34,6 +35,8 @@ export const formatDateStr = (dateStr: string): string => {
 
 export const InvoicePreview: React.FC<InvoicePreviewProps> = ({ invoice, id = 'invoice-preview' }) => {
   const items = invoice.items || [];
+  const { originalTotal, discountPercentage, discountAmount } = resolveInvoiceDiscount(invoice);
+  const hasDiscount = discountAmount > 0;
   
   // Create at least 5 rows for visual clean structure matching sample invoice
   const minRows = 5;
@@ -185,6 +188,19 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({ invoice, id = 'i
         {/* Totals Summary Box */}
         <div className="flex justify-end pt-4">
           <div className="w-64 space-y-2 text-sm">
+            {hasDiscount && (
+              <>
+                <div className="flex justify-between py-1 px-3 font-medium" style={{ color: '#475569' }}>
+                  <span>ORIGINAL PRICE</span>
+                  <span>{formatEUR(originalTotal)}</span>
+                </div>
+                <div className="flex justify-between py-1 px-3 font-bold" style={{ color: '#15803D' }}>
+                  <span>DISCOUNT {discountPercentage}%</span>
+                  <span>-{formatEUR(discountAmount)}</span>
+                </div>
+              </>
+            )}
+
             <div className="flex justify-between py-1 px-3 font-bold" style={{ color: '#3B1C47' }}>
               <span>SUB TOTAL</span>
               <span>{formatEUR(invoice.subtotal)}</span>

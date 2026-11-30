@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Invoice, InvoiceItem } from '@/lib/types';
+import { calculateInvoiceTotals, resolveInvoiceDiscount } from '@/lib/invoiceCalculations';
 import { generateNextInvoiceNumber } from '@/lib/invoiceService';
 import { InvoicePreview } from './InvoicePreview';
 import { generateInvoicePDF, printInvoice } from '@/lib/pdfGenerator';
@@ -33,6 +34,9 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
   const [customerVatNumber, setCustomerVatNumber] = useState<string>(initialInvoice?.customer_vat_number || '');
   const [invoiceDate, setInvoiceDate] = useState<string>(initialInvoice?.invoice_date || todayStr);
   const [dueDate, setDueDate] = useState<string>(initialInvoice?.due_date || defaultDueDateStr);
+  const [discountPercentage, setDiscountPercentage] = useState<number>(() =>
+    initialInvoice ? resolveInvoiceDiscount(initialInvoice).discountPercentage : 0
+  );
   const [vatPercentage, setVatPercentage] = useState<number>(initialInvoice?.vat_percentage ?? 6.0);
   const [status, setStatus] = useState<'paid' | 'unpaid' | 'pending'>(initialInvoice?.status || 'unpaid');
 
@@ -83,9 +87,13 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
   };
 
   // Instant Automatic Calculations
-  const subtotal = Number(items.reduce((sum, item) => sum + item.line_total, 0).toFixed(2));
-  const vatAmount = Number((subtotal * (vatPercentage / 100)).toFixed(2));
-  const total = Number((subtotal + vatAmount).toFixed(2));
+  const {
+    originalTotal,
+    discountAmount,
+    subtotal,
+    vatAmount,
+    total,
+  } = calculateInvoiceTotals(items, discountPercentage, vatPercentage);
 
   // Current state synthesized into preview object
   const currentInvoiceData: Invoice = {
@@ -97,6 +105,8 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
     customer_vat_number: customerVatNumber,
     invoice_date: invoiceDate,
     due_date: dueDate,
+    discount_percentage: discountPercentage,
+    discount_amount: discountAmount,
     vat_percentage: vatPercentage,
     subtotal,
     vat_amount: vatAmount,
@@ -415,7 +425,35 @@ export const InvoiceForm: React.FC<InvoiceFormProps> = ({
 
             {/* Calculations Box */}
             <div className="pt-4 border-t border-[#EAE1D3] space-y-2 text-xs">
-              <div className="flex justify-between items-center font-bold text-[#3B1C47]">
+              <div className="flex justify-between items-center font-medium text-[#5F4E64]">
+                <span>Original Price:</span>
+                <span>{originalTotal.toFixed(2)} €</span>
+              </div>
+
+              <div className="flex justify-between items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <label htmlFor="invoice-discount-pct" className="font-bold text-[#3B1C47]">
+                    Discount (%):
+                  </label>
+                  <input
+                    id="invoice-discount-pct"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="100"
+                    value={discountPercentage}
+                    onChange={(e) =>
+                      setDiscountPercentage(Math.min(100, Math.max(0, Number(e.target.value) || 0)))
+                    }
+                    className="w-16 px-2 py-1 bg-white border border-[#EAE1D3] rounded-lg font-bold text-[#3B1C47] text-xs text-center focus:outline-none focus:border-[#E85D04]"
+                  />
+                </div>
+                <span className="font-bold text-[#15803D]">
+                  -{discountAmount.toFixed(2)} €
+                </span>
+              </div>
+
+              <div className="flex justify-between items-center font-bold text-[#3B1C47] pt-1 border-t border-dashed border-[#EAE1D3]">
                 <span>Subtotal:</span>
                 <span>{subtotal.toFixed(2)} €</span>
               </div>
