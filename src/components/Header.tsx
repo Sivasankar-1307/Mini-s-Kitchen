@@ -79,11 +79,11 @@ export const Header: React.FC = () => {
             : 'bg-[#FAF6F0] border-[#EAE1D3]/70'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
           
           {/* Logo & Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group focus:outline-none">
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 overflow-hidden rounded-full border-2 border-[#E85D04]/30 shadow-sm bg-white p-0.5 group-hover:border-[#E85D04] transition-colors">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 group focus:outline-none">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 aspect-square overflow-hidden rounded-full border-2 border-[#E85D04]/30 shadow-sm bg-white p-0.5 group-hover:border-[#E85D04] transition-colors">
               <Image 
                 src="/images/logo.jpg"
                 alt="Mini's Kitchen Logo"
@@ -92,11 +92,11 @@ export const Header: React.FC = () => {
                 priority
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-xl sm:text-2xl font-bold text-[#3B1C47] tracking-tight leading-none group-hover:text-[#E85D04] transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif text-base sm:text-2xl font-bold text-[#3B1C47] tracking-tight leading-tight group-hover:text-[#E85D04] transition-colors">
                 MINI&apos;S KITCHEN
               </span>
-              <span className="text-[10px] sm:text-xs text-[#E85D04] font-semibold tracking-wider uppercase mt-1">
+              <span className="text-[9px] sm:text-xs text-[#E85D04] font-semibold tracking-wider uppercase mt-0.5 sm:mt-1 truncate">
                 Take Home Made • Belgium
               </span>
             </div>
@@ -155,7 +155,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Mobile Right Bar: Cart & Hamburger */}
-          <div className="flex items-center lg:hidden gap-2">
+          <div className="flex items-center lg:hidden gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setIsCartOpen(true)}
               className="relative flex items-center justify-center p-2 text-[#3B1C47] bg-white border border-[#EAE1D3] rounded-lg shadow-xs"

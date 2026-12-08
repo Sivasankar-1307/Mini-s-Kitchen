@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
           {/* Column 1: Brand & Tagline */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#E85D04] bg-white p-0.5">
+              <div className="relative w-12 h-12 shrink-0 aspect-square rounded-full overflow-hidden border-2 border-[#E85D04] bg-white p-0.5">
                 <Image
                   src="/images/logo.jpg"
                   alt="Mini's Kitchen Logo"
